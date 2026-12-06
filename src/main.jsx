@@ -96,6 +96,9 @@ const LetterIcon = () => <Icon><rect x="3" y="5.5" width="18" height="13" rx="1.
 const FloraLeft = () => <div className="flora-l" aria-hidden="true" />;
 const FloraRight = () => <div className="flora-r" aria-hidden="true" />;
 
+// Faint, single-tone florals behind the content sections.
+const Watermark = ({ kind, place }) => <div className={'watermark watermark-' + kind + ' wm-' + place} aria-hidden="true" />;
+
 function WithRule({ children = 'with' }) {
   return <span className="with">{children}</span>;
 }
@@ -252,6 +255,7 @@ function Hero() {
 
 function Invitation() {
   return <section className="invite" id="invite">
+    <Watermark kind="bird" place="invite" />
     <h2 className="script parents reveal">Dr Raja Mohammed &amp;<br />Mrs Rajula Raja</h2>
     <p className="lede reveal">
       Cordially invite and seek the honour of your gracious presence along with your family and friends on the occasion of the {receptionOnly ? 'wedding reception' : 'wedding'} of our beloved daughter
@@ -284,6 +288,8 @@ function EventItem({ event }) {
 
 function Events() {
   return <section className="events" id="events" aria-label="Wedding events">
+    <Watermark kind="sprig" place="events-l" />
+    <Watermark kind="bird" place="events-r" />
     <hr className="rule event-sep reveal" />
     <p className="script insha reveal">Insha Allah</p>
     {invitedEvents.map((event, index) => <React.Fragment key={event.id}>
@@ -406,6 +412,8 @@ function RSVP() {
   const firstName = form.fullName.trim().split(/\s+/)[0];
 
   return <section className="rsvp" id="rsvp" ref={sectionRef} aria-labelledby="rsvp-title">
+    <Watermark kind="bird" place="rsvp-l" />
+    <Watermark kind="sprig" place="rsvp-r" />
     <hr className="rule reveal" style={{ width: '70%', marginBottom: 26 }} />
     <p className="caps rsvp-kicker reveal">A place at our celebration</p>
     <h2 className="script rsvp-title reveal" id="rsvp-title">Kindly respond</h2>
@@ -473,6 +481,27 @@ function RSVP() {
   </section>;
 }
 
+const WISHES = [
+  ['May love entwine two souls in a bond profound,', 'With grace and devotion as their lives are crowned.'],
+  ['May joy, prosperity and serenity eternally reside,', 'And choicest wishes forever abide.']
+];
+
+function Wishes() {
+  return <section className="wishes" id="wishes" aria-labelledby="wishes-title">
+    <Watermark kind="sprig" place="wishes-l" />
+    <Watermark kind="sprig" place="wishes-r" />
+    <hr className="rule reveal" style={{ width: '70%', marginBottom: 30 }} />
+    <div className="wishes-emblem reveal" aria-hidden="true" />
+    <h2 className="script wishes-title reveal" id="wishes-title">Wishes</h2>
+    <div className="wishes-poem">
+      {WISHES.map((couplet, index) => <React.Fragment key={index}>
+        {index > 0 && <span className="wishes-ornament reveal" aria-hidden="true">✦</span>}
+        <p className="reveal">{couplet.map(line => <span key={line}>{line}</span>)}</p>
+      </React.Fragment>)}
+    </div>
+  </section>;
+}
+
 function Closing({ onShare }) {
   return <footer className="closing">
     <FloraRight />
@@ -528,17 +557,27 @@ function Site() {
     return () => observer.disconnect();
   }, [stage]);
 
-  // Floating RSVP shortcut: visible between the hero and the RSVP section.
+  // Floating RSVP shortcut: visible after the hero, until the RSVP section is reached.
   useEffect(() => {
-    if (stage !== 'done' || !('IntersectionObserver' in window)) return undefined;
-    const visible = { hero: true, rsvp: false };
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => { visible[entry.target.id === 'rsvp' ? 'rsvp' : 'hero'] = entry.isIntersecting; });
-      setShowRsvpPill(!visible.hero && !visible.rsvp);
-    }, { threshold: 0 });
-    observer.observe(document.getElementById('home'));
-    observer.observe(document.getElementById('rsvp'));
-    return () => observer.disconnect();
+    if (stage !== 'done') return undefined;
+    const hero = document.getElementById('home');
+    const rsvp = document.getElementById('rsvp');
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const pastHero = hero.getBoundingClientRect().bottom < 80;
+      const rsvpAhead = rsvp.getBoundingClientRect().top > window.innerHeight - 40;
+      setShowRsvpPill(pastHero && rsvpAhead);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(check); };
+    check();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, [stage]);
 
   const say = (text) => {
@@ -572,6 +611,7 @@ function Site() {
       <Events />
       <Countdown />
       <RSVP />
+      <Wishes />
       <Closing onShare={share} />
     </main>
     <a className={'rsvp-pill' + (showRsvpPill ? ' show' : '')} href="#rsvp" tabIndex={showRsvpPill ? 0 : -1} aria-hidden={!showRsvpPill}>
