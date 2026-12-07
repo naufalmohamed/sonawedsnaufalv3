@@ -963,8 +963,8 @@ legend.group-title + * { clear: both; }
   pointer-events: none;
   background-repeat: no-repeat;
   background-size: 100% 100%;
-  opacity: .14;
-  filter: grayscale(1) sepia(.55) saturate(.9);
+  opacity: .26;                /* natural colour, softened enough to read text over */
+  filter: saturate(.85);
   mix-blend-mode: multiply;
 }
 .watermark-bird { background-image: url("/assets/flora-left.webp"); aspect-ratio: 318 / 878; }
@@ -972,11 +972,11 @@ legend.group-title + * { clear: both; }
 
 .wm-invite   { top: -30px;  right: -34px; width: min(46%, 230px); transform: scaleX(-1) rotate(-6deg); }
 .wm-events-l { top: 140px;  left: -18px;  width: min(22%, 110px); transform: scaleX(-1) rotate(4deg); }
-.wm-events-r { bottom: 60px; right: -40px; width: min(48%, 240px); transform: scaleX(-1) rotate(10deg); opacity: .11; }
-.wm-rsvp-l   { top: 40px;   left: -46px;  width: min(50%, 250px); transform: rotate(-4deg); opacity: .12; }
+.wm-events-r { bottom: 60px; right: -40px; width: min(48%, 240px); transform: scaleX(-1) rotate(10deg); opacity: .22; }
+.wm-rsvp-l   { top: 40px;   left: -46px;  width: min(50%, 250px); transform: rotate(-4deg); opacity: .22; }
 .wm-rsvp-r   { bottom: 120px; right: -14px; width: min(22%, 110px); transform: rotate(-3deg); }
-.wm-wishes-l { top: 40px;   left: 2px;    width: min(18%, 92px);  transform: scaleX(-1) rotate(-8deg); opacity: .17; }
-.wm-wishes-r { top: 40px;   right: 2px;   width: min(18%, 92px);  transform: rotate(8deg); opacity: .17; }
+.wm-wishes-l { top: 40px;   left: 2px;    width: min(18%, 92px);  transform: scaleX(-1) rotate(-8deg); opacity: .32; }
+.wm-wishes-r { top: 40px;   right: 2px;   width: min(18%, 92px);  transform: rotate(8deg); opacity: .32; }
 
 /* =====================================================
    WISHES
@@ -995,23 +995,12 @@ legend.group-title + * { clear: both; }
   -webkit-mask-image: radial-gradient(circle closest-side, #000 80%, transparent 100%);
           mask-image: radial-gradient(circle closest-side, #000 80%, transparent 100%);
 }
-.wishes-title {
-  font-size: clamp(2.6rem, 13vw, 3.1rem);
-  color: var(--olive-deep);
-}
 .wishes-poem {
-  margin: 14px auto 0;
+  margin: 18px auto 0;
   font-size: clamp(.9rem, 4.1vw, 1.16rem);   /* keeps each verse line on one line on phones */
   font-style: italic;
   line-height: 1.6;
   color: var(--ink);
 }
-.wishes-poem p span { display: block; text-wrap: balance; }
-.wishes-poem p span + span { margin-top: 2px; }
-.wishes-ornament {
-  display: block;
-  margin: 12px 0;
-  font-style: normal;
-  font-size: .8rem;
-  color: var(--gold);
-}
+.wishes-poem span { display: block; text-wrap: balance; }
+.wishes-poem span + span { margin-top: 2px; }

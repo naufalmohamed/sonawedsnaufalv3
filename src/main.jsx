@@ -482,23 +482,19 @@ function RSVP() {
 }
 
 const WISHES = [
-  ['May love entwine two souls in a bond profound,', 'With grace and devotion as their lives are crowned.'],
-  ['May joy, prosperity and serenity eternally reside,', 'And choicest wishes forever abide.']
+  'May love entwine two souls in a bond profound,',
+  'With grace and devotion as their lives are crowned.',
+  'May joy, prosperity and serenity eternally reside,',
+  'And choicest wishes forever abide.'
 ];
 
 function Wishes() {
-  return <section className="wishes" id="wishes" aria-labelledby="wishes-title">
+  return <section className="wishes" id="wishes" aria-label="Wishes">
     <Watermark kind="sprig" place="wishes-l" />
     <Watermark kind="sprig" place="wishes-r" />
     <hr className="rule reveal" style={{ width: '70%', marginBottom: 30 }} />
     <div className="wishes-emblem reveal" aria-hidden="true" />
-    <h2 className="script wishes-title reveal" id="wishes-title">Wishes</h2>
-    <div className="wishes-poem">
-      {WISHES.map((couplet, index) => <React.Fragment key={index}>
-        {index > 0 && <span className="wishes-ornament reveal" aria-hidden="true">✦</span>}
-        <p className="reveal">{couplet.map(line => <span key={line}>{line}</span>)}</p>
-      </React.Fragment>)}
-    </div>
+    <p className="wishes-poem reveal">{WISHES.map(line => <span key={line}>{line}</span>)}</p>
   </section>;
 }
 
