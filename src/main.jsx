@@ -422,7 +422,7 @@ function RSVP() {
         ? 'We would be delighted to know if you can join us for the reception.'
         : 'We would be delighted to know which celebrations you can share with us.'}
     </p>
-    <p className="rsvp-deadline caps reveal">Please reply by {RSVP_BY}</p>
+    <p className="rsvp-deadline caps reveal">Please reply before {RSVP_BY}</p>
 
     {sent ? <div className="rsvp-success" role="status">
       <p className="script">Thank you{firstName ? ', ' + firstName : ''}</p>
@@ -504,7 +504,7 @@ function Closing({ onShare }) {
     <hr className="rule reveal" style={{ width: '70%', marginBottom: 28 }} />
     <p className="script from reveal">With fondest affection from</p>
     <p className="script hosts reveal">Dr. Sibi Mishal &amp;<br />Sano Sophia</p>
-    <p className="kin reveal">Together with their<br />Kith and Kin.</p>
+    <p className="kin reveal">Together with their<br />Kith and Kin</p>
     <div className="actions reveal">
       <button className="btn" type="button" onClick={onShare}><ShareIcon />Share invitation</button>
     </div>
